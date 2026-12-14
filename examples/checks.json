@@ -1,0 +1,13 @@
+{
+  "interval_seconds": 60,
+  "timeout_seconds": 8,
+  "concurrency": 4,
+  "retention": 2000,
+  "allow_private": false,
+  "checks": [
+    {"id": "example-http", "name": "示例网站 HTTP", "kind": "http", "target": "https://example.com", "expected_status": 200},
+    {"id": "example-dns", "name": "示例域名解析", "kind": "dns", "target": "example.com", "dns_record": "A"},
+    {"id": "example-tcp", "name": "示例 HTTPS 端口", "kind": "tcp", "target": "example.com:443"},
+    {"id": "example-tls", "name": "示例 TLS 证书", "kind": "tls", "target": "example.com:443", "tls_min_days": 14}
+  ]
+}

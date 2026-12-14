@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>时时测 Probe · 网络拨测</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2315b785'/%3E%3Cpath d='M10 25V12h11a7 7 0 0 1 0 14h-6' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-icon">P<span></span></span><span>时时测 <b>PROBE</b></span></a><nav><span class="nav-active">拨测总览</span><a href="https://github.com/allenqi666888/shishice-probe" target="_blank" rel="noreferrer">GitHub ↗</a></nav><span class="version">OPEN SOURCE · v0.1</span></header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">NETWORK OBSERVABILITY</p><h1>每一次连接，都有迹可循。</h1><p class="subtitle">从不同节点观察网站、域名与网络服务的真实响应。</p></div><div class="heading-actions"><span id="connection" class="pill muted">正在连接</span><button id="refresh" type="button">↻ 刷新</button></div></div>
+    <section id="login" class="login-panel" hidden><div><h2>连接你的拨测看板</h2><p>输入控制端配置的看板令牌。令牌仅保留在当前页面内存中。</p></div><form id="login-form"><label class="sr-only" for="token">看板令牌</label><input id="token" type="password" placeholder="Dashboard token" autocomplete="off" required><button type="submit" class="primary">连接看板</button></form></section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="metrics" aria-label="监测概况"><article><span class="metric-label">监测项目</span><strong id="check-count">—</strong><small>HTTP · DNS · TCP · TLS</small></article><article><span class="metric-label">活跃节点</span><strong id="node-count">—</strong><small id="node-detail">等待节点报告</small></article><article><span class="metric-label">当前检测通过</span><strong id="pass-count">—</strong><small id="pass-detail">按节点 × 项目统计</small></article><article><span class="metric-label">最近检测平均耗时</span><strong id="latency">—</strong><small>仅统计未过期的检测结果</small></article></section>
+    <section class="panel"><div class="panel-heading"><div><h2>检测状态 <span id="row-count" class="count">0</span></h2><p>结果来自实际节点，过期数据不会标记为正常。</p></div><div class="filters"><label><span class="sr-only">筛选节点</span><select id="node-filter"><option value="">全部节点</option></select></label><label><span class="sr-only">筛选类型</span><select id="type-filter"><option value="">全部类型</option><option value="http">HTTP</option><option value="dns">DNS</option><option value="tcp">TCP</option><option value="tls">TLS</option></select></label></div></div><div class="table-wrap"><table><thead><tr><th>监测项目 / 目标</th><th>类型</th><th>节点</th><th>状态</th><th>耗时</th><th>窗口成功率</th><th>最近检测</th><th></th></tr></thead><tbody id="checks-body"></tbody></table><p id="empty" class="empty">正在获取监测数据…</p></div></section>
+    <section class="lower-grid"><article class="panel detail"><div class="panel-heading"><div><h2 id="detail-title">响应趋势</h2><p id="detail-subtitle">点击检测项目查看最近记录</p></div><span class="unit">毫秒 ms</span></div><div class="chart" id="chart"><p class="empty">等待第一轮检测完成</p></div><div class="detail-facts" id="facts"></div></article><article class="panel activity"><div class="panel-heading"><div><h2>最近观测</h2><p>真实结果 · 按接收顺序</p></div></div><ul id="activity-list"></ul></article></section>
+    <footer><span>时时测 Probe · 自托管网络拨测</span><span id="footer-info">看板每 5 秒更新 · 时刻显示为本地时间</span></footer>
+  </main>
+</body></html>

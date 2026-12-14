@@ -1,0 +1,20 @@
+services:
+  probe:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PROBE_DASHBOARD_TOKEN: ${PROBE_DASHBOARD_TOKEN:?Set a random dashboard token of at least 24 characters}
+      PROBE_AGENT_TOKENS: ${PROBE_AGENT_TOKENS:-}
+    volumes:
+      - ./examples/checks.json:/config/checks.json:ro
+      - probe-data:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  probe-data:
